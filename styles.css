@@ -1,0 +1,285 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f9fa;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Jump Menu - positioned on the left, spans entire height */
+#jumpMenu {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 15%;
+    height: 100vh;
+    background-color: #2c3e50;
+    color: white;
+    padding: 20px 15px;
+    z-index: 100;
+    overflow-y: auto;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+#jumpMenu h2 {
+    color: #ecf0f1;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #34495e;
+}
+
+#jumpMenu a {
+    display: block;
+    color: #bdc3c7;
+    text-decoration: none;
+    padding: 8px 5px;
+    margin-bottom: 5px;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+#jumpMenu a:hover {
+    background-color: #34495e;
+    color: white;
+    padding-left: 10px;
+}
+
+/* Main content area */
+main {
+    flex: 1;
+    margin-left: 15%; /* Offset for jump menu */
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Header - always on top, unaffected by scrolling */
+header {
+    position: fixed;
+    top: 0;
+    left: 15%; /* Start after jump menu */
+    right: 0;
+    background-color: #3498db;
+    color: white;
+    padding: 15px 20px;
+    z-index: 200;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header p {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: white;
+}
+
+/* Navigation buttons in header */
+header nav {
+    display: flex;
+    gap: 10px;
+}
+
+header nav button {
+    background-color: #2980b9;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.3s;
+}
+
+header nav button:hover {
+    background-color: #1c5d87;
+}
+
+/* Main content container */
+#container {
+    padding: 100px 30px 100px; /* Space for header and footer */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+/* Page title */
+h1 {
+    margin-top: 80px;
+    text-align: center;
+    color: #2c3e50;
+    font-size: 2.2rem;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #3498db;
+    margin-left: 15%;
+    margin-right: 20px;
+}
+
+/* Article styling - fixed width, responsive */
+article {
+    width: 300px;
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+article h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+article p {
+    margin-bottom: 15px;
+    line-height: 1.7;
+}
+
+article a {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+article a:hover {
+    color: #1c5d87;
+    text-decoration: underline;
+}
+
+/* Thank you message - always in bottom-right */
+#thanks {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #27ae60;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    z-index: 150;
+}
+
+/* Footer styling */
+footer {
+    background-color: #2c3e50;
+    color: white;
+    padding: 25px 20px;
+    margin-left: 15%;
+}
+
+footer p {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #ecf0f1;
+}
+
+address div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+address span {
+    display: inline-block;
+    margin-right: 5px;
+}
+
+address span:first-child {
+    font-weight: bold;
+    color: #bdc3c7;
+}
+
+footer a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    #jumpMenu {
+        width: 20%;
+    }
+    
+    main, header, h1, footer {
+        margin-left: 20%;
+    }
+    
+    article {
+        width: 280px;
+    }
+}
+
+@media (max-width: 900px) {
+    #jumpMenu {
+        width: 25%;
+    }
+    
+    main, header, h1, footer {
+        margin-left: 25%;
+    }
+    
+    article {
+        width: 100%;
+        max-width: 500px;
+    }
+    
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+    
+    header nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+    #jumpMenu {
+        width: 0;
+        overflow: hidden;
+        padding: 0;
+    }
+    
+    #jumpMenu h2, #jumpMenu a {
+        display: none;
+    }
+    
+    main, header, h1, footer {
+        margin-left: 0;
+    }
+    
+    h1 {
+        margin-top: 140px; /* More space for stacked header */
+    }
+    
+    #container {
+        padding-top: 160px;
+    }
+}
